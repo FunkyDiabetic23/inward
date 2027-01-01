@@ -4,8 +4,8 @@
   <meta name="theme-color" content="#0C0F0D">
   <title>Inward — Front Screen</title>
   <link rel="manifest" href="../../manifest.json">
-  <link rel="icon" type="image/jpeg" href="../../images/inward_app_icon.jpg">
-  <link rel="apple-touch-icon" href="../../images/inward_app_icon.jpg">
+  <link rel="icon" type="image/jpeg" href="../inward_home_screen_icon/screen.jpeg">
+  <link rel="apple-touch-icon" href="../inward_home_screen_icon/screen.jpeg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -193,27 +193,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Bottom Entry Actions -->
     <footer class="flex flex-col gap-gutter-sm">
-      <!-- Shrink Pace Selector -->
+      <!-- Shrink Pace Selector (5 levels synced with gameplay) -->
       <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
         <div class="flex items-center justify-between px-gutter-xs">
           <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shrink Speed</span>
-          <span id="title-pace-note" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">STANDARD · 36s MAX</span>
+          <span id="title-pace-note" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">ADEPT · 36s MAX</span>
         </div>
-        <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Circle Shrink Speed">
-          <button type="button" data-pace-btn="slow" class="pace-btn py-gutter-xs px-gutter-sm rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">Slow</button>
-          <button type="button" data-pace-btn="standard" class="pace-btn py-gutter-xs px-gutter-sm rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">Standard</button>
-          <button type="button" data-pace-btn="fast" class="pace-btn py-gutter-xs px-gutter-sm rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">Fast</button>
+        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Circle Shrink Speed">
+          <button type="button" data-pace-btn="beginner" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Beginner</button>
+          <button type="button" data-pace-btn="novice" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Novice</button>
+          <button type="button" data-pace-btn="adept" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Adept</button>
+          <button type="button" data-pace-btn="veteran" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Veteran</button>
+          <button type="button" data-pace-btn="expert" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Expert</button>
         </div>
       </div>
 
       <!-- COMPONENT: button-with-icon -->
-      <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+      <a href="../live_maze_gameplay/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
         <span data-design-text-token="label-lg">Enter the Labyrinth</span>
       </a>
 
       <!-- COMPONENT: button-secondary -->
-      <a href="../live-maze-gameplay-foldable/LiveMazeGameplayFoldable.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+      <a href="../live_maze_gameplay_foldable_unfolded/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices_fold</span>
         <span data-design-text-token="label-lg">Foldable Unfolded Mode</span>
       </a>
