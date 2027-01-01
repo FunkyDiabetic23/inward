@@ -1,0 +1,25 @@
+{
+  "name": "Inward",
+  "short_name": "Inward",
+  "description": "Tilt maze survival — reach the center goal before the closing circle catches you.",
+  "start_url": "./inward_front_screen/code.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0C0F0D",
+  "theme_color": "#0C0F0D",
+  "icons": [
+    {
+      "src": "./inward_home_screen_icon/screen.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./inward_home_screen_icon/screen.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
