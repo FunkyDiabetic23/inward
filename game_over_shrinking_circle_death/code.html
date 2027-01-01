@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </span>
 
         <!-- COMPONENT: button-icon -->
-        <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Restart Run" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.96]">
+        <a href="../live_maze_gameplay/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Restart Run" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.96]">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
         </a>
       </div>
@@ -202,67 +202,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">Caught by Circle</h1>
 
-          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">The shrinking circle closed on your ball in Round 05. All progress resets to the outer ring.</p>
-        </div>
-      </section>
-
-      <!-- Final Run Summary -->
-      <section class="flex flex-col gap-gutter-md" aria-label="Final Run Summary">
-        <!-- Final Score Card -->
-        <!-- COMPONENT: card-outlined -->
-        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">FINAL SCORE</h2>
-            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">2,840 PTS</p>
-          </div>
-          <div class="flex flex-col items-end gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="mono-sm">TERMINATED R05</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">NEW PERSONAL BEST</span>
-          </div>
-        </article>
-
-        <!-- 2-Column Telemetry Breakdown -->
-        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
-          <!-- Rounds Cleared -->
-          <!-- COMPONENT: card-outlined -->
-          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
-            <header class="flex items-center justify-between gap-gutter-xs">
-              <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CLEARED</h3>
-              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">flag</span>
-            </header>
-            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">04 ROUNDS</p>
-          </article>
-
-          <!-- Circle Radius at Impact -->
-          <!-- COMPONENT: card-outlined -->
-          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
-            <header class="flex items-center justify-between gap-gutter-xs">
-              <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">AT IMPACT</h3>
-              <span class="w-2 h-2 rounded-full bg-hazard"></span>
-            </header>
-            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">28%</p>
-          </article>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Bottom Action Bar -->
-    <footer class="flex flex-col gap-gutter-sm">
-      <!-- COMPONENT: button-destructive -->
-      <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container dark:hover:bg-dark-tertiary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tertiary dark:focus-visible:outline-dark-tertiary active:scale-[0.98]">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
-        <span data-design-text-token="label-lg">Restart From Round 01</span>
-      </a>
-
-      <!-- COMPONENT: button-secondary -->
-      <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
-        <span data-design-text-token="label-lg">Recalibrate Level Sensor</span>
-      </a>
-    </footer>
-
-  </div>
-
-
-
-</body></html>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">The shrinking circle closed on
