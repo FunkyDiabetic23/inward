@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Level Complete &amp; Score Summary — Inward</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hazard': '#D9480F',
+        'light-primary': '#0F5238',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D6A4F',
+        'light-on-primary-container': '#A8E7C5',
+        'light-secondary': '#4C6357',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE9D8',
+        'light-on-secondary-container': '#526A5C',
+        'light-tertiary': '#852600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AE3400',
+        'light-on-tertiary-container': '#FFCFC1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#191C1A',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#F8FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEA',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#191C1A',
+        'light-surface-variant': '#DBE5DD',
+        'light-on-surface-variant': '#404943',
+        'light-outline': '#707973',
+        'light-outline-variant': '#BFC9C1',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#95D4B3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D4B3',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#2D6A4F',
+        'dark-on-primary-container': '#A8E7C5',
+        'dark-secondary': '#B3CCBD',
+        'dark-on-secondary': '#1F352A',
+        'dark-secondary-container': '#354C3F',
+        'dark-on-secondary-container': '#A2BBAC',
+        'dark-tertiary': '#FFB59E',
+        'dark-on-tertiary': '#5D1800',
+        'dark-tertiary-container': '#AE3400',
+        'dark-on-tertiary-container': '#FFCFC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404943',
+        'dark-on-surface-variant': '#BFC9C1',
+        'dark-outline': '#8A938C',
+        'dark-outline-variant': '#404943',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#2C694E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header (matches Live Maze Gameplay shell) -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">Inward</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">BEST 05</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums">
+          <span data-design-text-token="mono-sm">ROUND 04</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Restart Run" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.96]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content: Level Complete Hero + Score Summary Grid -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-lg">
+
+      <!-- Level Complete Status Hero -->
+      <section class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <!-- Concentric Target Icon Ring -->
+        <div class="relative w-20 h-20 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container border-2 border-light-primary dark:border-dark-primary flex items-center justify-center">
+          <div class="w-11 h-11 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">flag</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">GOAL REACHED</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">Round 04 Complete</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">You reached the center goal with 62% of the playable circle intact.</p>
+        </div>
+      </section>
+
+      <!-- Score Summary Cards -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Score Summary">
+        <!-- Total Score Highlight Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">RUN SCORE</h2>
+            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">2,840 PTS</p>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">+740 ROUND</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">240 RADIUS BONUS</span>
+          </div>
+        </article>
+
+        <!-- 2-Column Telemetry Breakdown -->
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Clear Time -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CLEAR TIME</h3>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">timer</span>
+            </header>
+            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">09.4s</p>
+          </article>
+
+          <!-- Safe Radius Remaining -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">SAFE RADIUS</h3>
+              <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            </header>
+            <p class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">62%</p>
+          </article>
+        </div>
+
+        <!-- Next Maze Complexity Preview -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-hazard" aria-hidden="true">donut_large</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">NEXT MAZE · ROUND 05</span>
+              <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">7 Rings · 16 Sectors · 20.0s Circle</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        <span data-design-text-token="label-lg">Start Round 05</span>
+      </a>
+
+      <!-- COMPONENT: button-secondary -->
+      <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Restart From Round 01</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

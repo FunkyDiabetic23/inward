@@ -1,0 +1,1270 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Live Maze Gameplay (Foldable Unfolded) — Inward</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hazard': '#D9480F',
+        'light-primary': '#0F5238',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D6A4F',
+        'light-on-primary-container': '#A8E7C5',
+        'light-secondary': '#4C6357',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE9D8',
+        'light-on-secondary-container': '#526A5C',
+        'light-tertiary': '#852600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AE3400',
+        'light-on-tertiary-container': '#FFCFC1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#191C1A',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#F8FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEA',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#191C1A',
+        'light-surface-variant': '#DBE5DD',
+        'light-on-surface-variant': '#404943',
+        'light-outline': '#707973',
+        'light-outline-variant': '#BFC9C1',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#95D4B3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D4B3',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#2D6A4F',
+        'dark-on-primary-container': '#A8E7C5',
+        'dark-secondary': '#B3CCBD',
+        'dark-on-secondary': '#1F352A',
+        'dark-secondary-container': '#354C3F',
+        'dark-on-secondary-container': '#A2BBAC',
+        'dark-tertiary': '#FFB59E',
+        'dark-on-tertiary': '#5D1800',
+        'dark-tertiary-container': '#AE3400',
+        'dark-on-tertiary-container': '#FFCFC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404943',
+        'dark-on-surface-variant': '#BFC9C1',
+        'dark-outline': '#8A938C',
+        'dark-outline-variant': '#404943',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#2C694E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body { overscroll-behavior: none; touch-action: manipulation; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <div class="min-h-[1024px] w-full max-w-[840px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">Inward</h1>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm" id="best-round-label">BEST 01</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Fold Posture Pill -->
+        <!-- COMPONENT: badge-status -->
+        <span id="posture-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">devices_fold</span>
+          <span data-design-text-token="mono-sm" id="posture-badge-text">UNFOLDED</span>
+        </span>
+
+        <!-- COMPONENT: badge-status -->
+        <span id="round-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums">
+          <span data-design-text-token="mono-sm" id="round-badge-text">ROUND 01</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="sound-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mute Music &amp; Sound" aria-pressed="true" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.96]">
+          <span id="sound-toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+        </button>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="header-restart-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Restart Run" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.96]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Foldable Expanded Main Content (Full-width Circular Arena + Compact 3-Card Telemetry Strip) -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-md">
+
+      <!-- Expanded Circular Maze Arena -->
+      <section class="flex flex-col items-center justify-center gap-gutter-sm" aria-label="Maze Arena">
+        <div class="relative w-full aspect-square max-w-[358px] md:max-w-[600px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center overflow-hidden">
+          <canvas id="maze-canvas" width="1200" height="1200" class="w-full h-full block rounded-full"></canvas>
+
+          <!-- Sensor Permission / Start Overlay -->
+          <div id="sensor-overlay" class="absolute inset-0 bg-light-surface/90 dark:bg-dark-surface/90 flex items-center justify-center p-gutter-lg z-10">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md w-full max-w-[290px] text-center">
+              <header class="flex flex-col items-center gap-gutter-xs">
+                <div class="w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center mb-gutter-xs">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">devices_fold</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Foldable Sensor Ready</h2>
+                <p id="sensor-overlay-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Tilt your foldable phone—or use Arrow keys / WASD on a laptop—to roll the ball into the center goal.
+                </p>
+              </header>
+              <footer class="flex flex-col gap-gutter-sm">
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between px-gutter-xs">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shrink Speed</span>
+                    <span id="overlay-pace-note" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">36.0s MAX</span>
+                  </div>
+                  <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Circle Shrink Speed">
+                    <button type="button" data-pace-btn="beginner" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Beginner</button>
+                    <button type="button" data-pace-btn="novice" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Novice</button>
+                    <button type="button" data-pace-btn="adept" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Adept</button>
+                    <button type="button" data-pace-btn="veteran" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Veteran</button>
+                    <button type="button" data-pace-btn="expert" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Expert</button>
+                  </div>
+                </div>
+                <!-- COMPONENT: button-with-icon -->
+                <button id="enable-sensors-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                  <span data-design-text-token="label-lg">Enable Tilt Sensors</span>
+                </button>
+                <!-- COMPONENT: button-secondary -->
+                <button id="pc-play-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard</span>
+                  <span data-design-text-token="label-lg">Play with Keyboard</span>
+                </button>
+                <span id="sensor-status-note" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">HINGE-SAFE · ORIENTATION AWARE</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Round Clear Pulse Overlay -->
+          <div id="round-clear-overlay" hidden class="absolute inset-0 bg-light-primary/15 dark:bg-dark-primary/15 flex items-center justify-center p-gutter-lg z-20 pointer-events-none">
+            <div class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl py-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span id="round-clear-label" class="font-headline text-title-md" data-design-text-token="title-md">GOAL REACHED</span>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="gameover-overlay" hidden class="absolute inset-0 bg-light-surface/90 dark:bg-dark-surface/90 flex items-center justify-center p-gutter-lg z-30">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md w-full max-w-[280px] text-center">
+              <header class="flex flex-col items-center gap-gutter-xs">
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-mono text-mono-sm tabular-nums mb-gutter-xs">
+                  <span data-design-text-token="mono-sm">BOUNDARY COLLISION</span>
+                </span>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Caught by Circle</h2>
+                <p id="gameover-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  The shrinking circle closed on your ball in Round 01. Restart from Round 01.
+                </p>
+              </header>
+              <footer class="flex flex-col gap-gutter-sm">
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between px-gutter-xs">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shrink Speed</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">NEXT RUN</span>
+                  </div>
+                  <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Circle Shrink Speed">
+                    <button type="button" data-pace-btn="beginner" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Beginner</button>
+                    <button type="button" data-pace-btn="novice" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Novice</button>
+                    <button type="button" data-pace-btn="adept" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Adept</button>
+                    <button type="button" data-pace-btn="veteran" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Veteran</button>
+                    <button type="button" data-pace-btn="expert" class="pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Expert</button>
+                  </div>
+                </div>
+                <!-- COMPONENT: button-destructive -->
+                <button id="gameover-restart-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container dark:hover:bg-dark-tertiary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tertiary dark:focus-visible:outline-dark-tertiary active:scale-[0.98]">
+                  <span data-design-text-token="label-lg">Restart Run</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <!-- Arena Legend -->
+        <div class="w-full max-w-[358px] md:max-w-[600px] flex items-center justify-between px-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Center Goal</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-hazard inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Closing Circle</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-on-surface dark:bg-dark-on-surface inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Ball</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Telemetry Bar: Spirit Level, Safe Radius, Maze Spec -->
+      <aside class="grid grid-cols-2 md:grid-cols-3 gap-gutter-md items-stretch" aria-label="Telemetry Controls">
+        <!-- Tilt X/Y Spirit Level Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">TILT X / Y</h3>
+            <button id="zero-tilt-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-sm">Zero Tilt</span>
+            </button>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="relative w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+              <div class="w-4 h-4 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/60"></div>
+              <div id="level-bubble" class="absolute w-3 h-3 rounded-full bg-light-primary dark:bg-dark-primary transition-transform duration-state-change ease-state-change"></div>
+            </div>
+            <div class="flex flex-col items-end">
+              <span id="tilt-x-readout" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">X +00°</span>
+              <span id="tilt-y-readout" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">Y +00°</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Shrinking Circle Radius Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">SAFE RADIUS</h3>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="safe-pace-tag" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ADP</span>
+              <span id="circle-state-dot" class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between gap-gutter-xs">
+              <p id="radius-pct" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">100%</p>
+              <span id="timer-sec" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">24.8s</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+              <div id="radius-bar" class="h-full bg-hazard rounded-full transition-transform duration-state-change ease-state-change origin-left" style="transform: scaleX(1);"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Maze Complexity & Orientation Card (Unfolded view) -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-2 md:col-span-1 h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h3 class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">MAZE SPEC</h3>
+            <span id="orientation-readout" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0° PORTRAIT</span>
+          </header>
+          <p id="maze-spec-readout" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">3 Rings · 8 Sectors</p>
+        </article>
+      </aside>
+
+    </main>
+
+    <!-- Bottom Foldable Note -->
+    <footer class="flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Hinge-safe layout adapts to folded cover or unfolded inner display</span>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">AUTO-REMAP</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('maze-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const CX = W / 2;
+      const CY = H / 2;
+      const ARENA_RADIUS = W * 0.475;
+
+      // DOM elements
+      const roundBadgeText = document.getElementById('round-badge-text');
+      const bestRoundLabel = document.getElementById('best-round-label');
+      const postureBadgeText = document.getElementById('posture-badge-text');
+      const orientationReadout = document.getElementById('orientation-readout');
+      const mazeSpecReadout = document.getElementById('maze-spec-readout');
+      const sensorOverlay = document.getElementById('sensor-overlay');
+      const sensorOverlayDesc = document.getElementById('sensor-overlay-desc');
+      const sensorStatusNote = document.getElementById('sensor-status-note');
+      const enableSensorsBtn = document.getElementById('enable-sensors-btn');
+      const pcPlayBtn = document.getElementById('pc-play-btn');
+      const roundClearOverlay = document.getElementById('round-clear-overlay');
+      const roundClearLabel = document.getElementById('round-clear-label');
+      const gameoverOverlay = document.getElementById('gameover-overlay');
+      const gameoverDesc = document.getElementById('gameover-desc');
+      const gameoverRestartBtn = document.getElementById('gameover-restart-btn');
+      const headerRestartBtn = document.getElementById('header-restart-btn');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundToggleIcon = document.getElementById('sound-toggle-icon');
+      const zeroTiltBtn = document.getElementById('zero-tilt-btn');
+      const levelBubble = document.getElementById('level-bubble');
+      const tiltXReadout = document.getElementById('tilt-x-readout');
+      const tiltYReadout = document.getElementById('tilt-y-readout');
+      const radiusPctEl = document.getElementById('radius-pct');
+      const timerSecEl = document.getElementById('timer-sec');
+      const radiusBar = document.getElementById('radius-bar');
+      const circleStateDot = document.getElementById('circle-state-dot');
+
+      const PALETTE = {
+        floor: '#0C0F0D',
+        goalFill: '#003824',
+        goalStroke: '#95D4B3',
+        wall: '#404943',
+        ringGuide: '#1D201E',
+        ball: '#E1E3DF',
+        ballSpec: '#FFFFFF',
+        hazard: '#D9480F',
+        hazardTint: 'rgba(217, 72, 15, 0.18)'
+      };
+
+      let round = 1;
+      let bestRound = 1;
+      try {
+        const saved = localStorage.getItem('apex_tilt_best_round');
+        if (saved) bestRound = Math.max(1, parseInt(saved, 10) || 1);
+      } catch (e) {}
+
+      let gameState = 'awaiting_sensor';
+      let sensorsActive = false;
+      let rawBeta = 0;
+      let rawGamma = 0;
+      let zeroBeta = 0;
+      let zeroGamma = 0;
+      let tiltX = 0;
+      let tiltY = 0;
+
+      let numRings = 3;
+      let numSectors = 8;
+      let goalRadius = 48;
+      let ringThickness = 0;
+      let maze = [];
+      let ball = { x: CX, y: CY, vx: 0, vy: 0, r: 12 };
+
+      const PACE_MULTIPLIERS = { beginner: 1.60, novice: 1.25, adept: 1.0, veteran: 0.78, expert: 0.58 };
+      const PACE_SHORT = { beginner: 'BEG', novice: 'NOV', adept: 'ADP', veteran: 'VET', expert: 'EXP' };
+      let shrinkPace = 'adept';
+      try {
+        const savedPace = localStorage.getItem('inward_shrink_pace');
+        if (savedPace && PACE_MULTIPLIERS[savedPace]) shrinkPace = savedPace;
+      } catch (e) {}
+      const paceButtons = document.querySelectorAll('[data-pace-btn]');
+      const overlayPaceNote = document.getElementById('overlay-pace-note');
+      const safePaceTag = document.getElementById('safe-pace-tag');
+
+      let safeRadius = ARENA_RADIUS;
+      let lastMinTraversalSec = 3.0;
+      let shrinkDuration = 36;
+      let elapsedRoundTime = 0;
+      let lastFrameTime = performance.now();
+
+      function computeShrinkDuration(rNum, minTraversalSec) {
+        const mult = PACE_MULTIPLIERS[shrinkPace] || 1.0;
+        const baseMaxAllowedSec = Math.max(11.0, 36.0 - (rNum - 1) * 2.2);
+        const maxAllowedSec = baseMaxAllowedSec * mult;
+        const minSolvableSec = minTraversalSec * 1.12;
+        return Math.max(minSolvableSec, maxAllowedSec);
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : '' + n;
+      }
+
+      function getScreenAngle() {
+        if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+          return window.screen.orientation.angle;
+        }
+        return typeof window.orientation === 'number' ? window.orientation : 0;
+      }
+
+      function updatePostureAndOrientation() {
+        const ang = getScreenAngle();
+        const isLandscape = ang === 90 || ang === -90 || ang === 270;
+        orientationReadout.textContent = ang + '° ' + (isLandscape ? 'LANDSCAPE' : 'PORTRAIT');
+        if (window.innerWidth >= 640) {
+          postureBadgeText.textContent = 'UNFOLDED';
+        } else {
+          postureBadgeText.textContent = 'FOLDED';
+        }
+      }
+
+      function updateHUD() {
+        roundBadgeText.textContent = 'ROUND ' + pad2(round);
+        bestRoundLabel.textContent = 'BEST ' + pad2(bestRound);
+        mazeSpecReadout.textContent = numRings + ' Rings · ' + numSectors + ' Sectors';
+
+        const pct = Math.max(0, Math.round((safeRadius / ARENA_RADIUS) * 100));
+        radiusPctEl.textContent = pct + '%';
+        radiusBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+
+        const remaining = Math.max(0, shrinkDuration - elapsedRoundTime);
+        timerSecEl.textContent = remaining.toFixed(1) + 's';
+
+        if (pct <= 35) {
+          circleStateDot.className = 'w-2 h-2 rounded-full bg-hazard';
+        } else {
+          circleStateDot.className = 'w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary';
+        }
+
+        const degX = Math.round(tiltX * 35);
+        const degY = Math.round(tiltY * 35);
+        tiltXReadout.textContent = 'X ' + (degX >= 0 ? '+' : '') + degX + '°';
+        tiltYReadout.textContent = 'Y ' + (degY >= 0 ? '+' : '') + degY + '°';
+
+        const bx = Math.max(-16, Math.min(16, tiltX * 16));
+        const by = Math.max(-16, Math.min(16, tiltY * 16));
+        levelBubble.style.transform = 'translate(' + bx.toFixed(1) + 'px, ' + by.toFixed(1) + 'px)';
+      }
+
+      function generatePolarMaze(rNum) {
+        numRings = Math.min(12, 2 + rNum);
+        numSectors = Math.min(32, 8 + Math.floor((rNum - 1) * 1.5) * 2);
+        goalRadius = Math.max(30, 60 - rNum * 2.5);
+        ringThickness = (ARENA_RADIUS - goalRadius) / numRings;
+        const innerArc = (2 * Math.PI * (goalRadius + ringThickness * 0.5)) / numSectors;
+        ball.r = Math.max(5.5, Math.min(14, Math.min(ringThickness * 0.27, innerArc * 0.26)));
+
+        maze = [];
+        const visited = [];
+        for (let r = 0; r < numRings; r++) {
+          maze[r] = [];
+          visited[r] = [];
+          for (let s = 0; s < numSectors; s++) {
+            maze[r][s] = { inner: true, cw: true };
+            visited[r][s] = false;
+          }
+        }
+
+        const stack = [{ r: 0, s: 0 }];
+        visited[0][0] = true;
+        const windingBias = Math.min(0.65, Math.max(0, (rNum - 2) * 0.08));
+
+        while (stack.length > 0) {
+          const curr = stack[stack.length - 1];
+          const neighbors = [];
+
+          if (curr.r > 0 && !visited[curr.r - 1][curr.s]) neighbors.push({ r: curr.r - 1, s: curr.s, dir: 'in' });
+          if (curr.r < numRings - 1 && !visited[curr.r + 1][curr.s]) neighbors.push({ r: curr.r + 1, s: curr.s, dir: 'out' });
+          const cwS = (curr.s + 1) % numSectors;
+          if (!visited[curr.r][cwS]) neighbors.push({ r: curr.r, s: cwS, dir: 'cw' });
+          const ccwS = (curr.s - 1 + numSectors) % numSectors;
+          if (!visited[curr.r][ccwS]) neighbors.push({ r: curr.r, s: ccwS, dir: 'ccw' });
+
+          if (neighbors.length === 0) {
+            stack.pop();
+          } else {
+            let pool = neighbors;
+            const angular = neighbors.filter(function (n) { return n.dir === 'cw' || n.dir === 'ccw'; });
+            if (angular.length > 0 && Math.random() < windingBias) {
+              pool = angular;
+            }
+            const next = pool[Math.floor(Math.random() * pool.length)];
+            if (next.dir === 'in') maze[curr.r][curr.s].inner = false;
+            else if (next.dir === 'out') maze[next.r][next.s].inner = false;
+            else if (next.dir === 'cw') maze[curr.r][curr.s].cw = false;
+            else if (next.dir === 'ccw') maze[next.r][next.s].cw = false;
+            visited[next.r][next.s] = true;
+            stack.push({ r: next.r, s: next.s });
+          }
+        }
+
+        const goalOpenings = rNum <= 2 ? 2 : 1;
+        for (let i = 0; i < goalOpenings; i++) {
+          const sIdx = Math.floor((i * numSectors) / goalOpenings + Math.random() * (numSectors / goalOpenings)) % numSectors;
+          maze[0][sIdx].inner = false;
+        }
+
+        const distPx = [];
+        for (let r = 0; r < numRings; r++) {
+          distPx[r] = new Array(numSectors).fill(Infinity);
+        }
+        const queue = [];
+        for (let s = 0; s < numSectors; s++) {
+          if (!maze[0][s].inner) {
+            distPx[0][s] = ringThickness * 0.5;
+            queue.push({ r: 0, s: s });
+          }
+        }
+        let head = 0;
+        while (head < queue.length) {
+          const c = queue[head++];
+          const baseD = distPx[c.r][c.s];
+          const arcStep = (2 * Math.PI * (goalRadius + (c.r + 0.5) * ringThickness)) / numSectors;
+
+          if (c.r > 0 && !maze[c.r][c.s].inner && baseD + ringThickness < distPx[c.r - 1][c.s]) {
+            distPx[c.r - 1][c.s] = baseD + ringThickness;
+            queue.push({ r: c.r - 1, s: c.s });
+          }
+          if (c.r + 1 < numRings && !maze[c.r + 1][c.s].inner && baseD + ringThickness < distPx[c.r + 1][c.s]) {
+            distPx[c.r + 1][c.s] = baseD + ringThickness;
+            queue.push({ r: c.r + 1, s: c.s });
+          }
+          const nCw = (c.s + 1) % numSectors;
+          if (!maze[c.r][c.s].cw && baseD + arcStep < distPx[c.r][nCw]) {
+            distPx[c.r][nCw] = baseD + arcStep;
+            queue.push({ r: c.r, s: nCw });
+          }
+          const nCcw = (c.s - 1 + numSectors) % numSectors;
+          if (!maze[c.r][nCcw].cw && baseD + arcStep < distPx[c.r][nCcw]) {
+            distPx[c.r][nCcw] = baseD + arcStep;
+            queue.push({ r: c.r, s: nCcw });
+          }
+        }
+
+        const outerRanked = [];
+        for (let s = 0; s < numSectors; s++) {
+          outerRanked.push({ s: s, d: distPx[numRings - 1][s] });
+        }
+        outerRanked.sort(function (a, b) { return a.d - b.d; });
+        const percentile = Math.min(1, 0.45 + (rNum - 1) * 0.08);
+        const pickIdx = Math.min(outerRanked.length - 1, Math.floor(percentile * (outerRanked.length - 1)));
+        const startSector = outerRanked[pickIdx].s;
+        const chosenPathPx = outerRanked[pickIdx].d;
+
+        const startAngle = ((startSector + 0.5) / numSectors) * Math.PI * 2;
+        const startDist = goalRadius + (numRings - 0.5) * ringThickness;
+        ball.x = CX + Math.cos(startAngle) * startDist;
+        ball.y = CY + Math.sin(startAngle) * startDist;
+        ball.vx = 0;
+        ball.vy = 0;
+
+        safeRadius = ARENA_RADIUS;
+        lastMinTraversalSec = chosenPathPx / 285;
+        shrinkDuration = computeShrinkDuration(rNum, lastMinTraversalSec);
+        elapsedRoundTime = 0;
+      }
+
+      function startRound(rNum) {
+        round = rNum;
+        if (round > bestRound) {
+          bestRound = round;
+          try {
+            localStorage.setItem('apex_tilt_best_round', String(bestRound));
+          } catch (e) {}
+        }
+        generatePolarMaze(round);
+        roundClearOverlay.hidden = true;
+        gameoverOverlay.hidden = true;
+        gameState = sensorsActive ? 'playing' : 'awaiting_sensor';
+        updateHUD();
+      }
+
+      function restartFullGame() {
+        startRound(1);
+      }
+
+      function resolveMazeCollisions() {
+        const dx = ball.x - CX;
+        const dy = ball.y - CY;
+        let dist = Math.hypot(dx, dy);
+        if (dist < 0.001) return;
+
+        let angle = Math.atan2(dy, dx);
+        if (angle < 0) angle += Math.PI * 2;
+
+        const maxDist = ARENA_RADIUS - ball.r;
+        if (dist > maxDist) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          ball.x = CX + nx * maxDist;
+          ball.y = CY + ny * maxDist;
+          const dot = ball.vx * nx + ball.vy * ny;
+          if (dot > 0) {
+            ball.vx -= 1.3 * dot * nx;
+            ball.vy -= 1.3 * dot * ny;
+          }
+          dist = maxDist;
+        }
+
+        const relDist = dist - goalRadius;
+        if (relDist < 0) return;
+
+        const rIdx = Math.min(numRings - 1, Math.max(0, Math.floor(relDist / ringThickness)));
+        const sectorAngle = (Math.PI * 2) / numSectors;
+        const sIdx = Math.floor(angle / sectorAngle) % numSectors;
+        const wallHalf = Math.max(2.4, Math.min(4.0, ringThickness * 0.12));
+
+        const innerR = goalRadius + rIdx * ringThickness;
+        const outerR = goalRadius + (rIdx + 1) * ringThickness;
+
+        if (maze[rIdx][sIdx].inner && dist - ball.r < innerR + wallHalf) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          ball.x = CX + nx * (innerR + wallHalf + ball.r);
+          ball.y = CY + ny * (innerR + wallHalf + ball.r);
+          const dot = ball.vx * nx + ball.vy * ny;
+          if (dot < 0) {
+            ball.vx -= 1.25 * dot * nx;
+            ball.vy -= 1.25 * dot * ny;
+          }
+        }
+
+        if (rIdx + 1 < numRings && maze[rIdx + 1][sIdx].inner && dist + ball.r > outerR - wallHalf) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          ball.x = CX + nx * (outerR - wallHalf - ball.r);
+          ball.y = CY + ny * (outerR - wallHalf - ball.r);
+          const dot = ball.vx * nx + ball.vy * ny;
+          if (dot > 0) {
+            ball.vx -= 1.25 * dot * nx;
+            ball.vy -= 1.25 * dot * ny;
+          }
+        }
+
+        const ccwS = (sIdx - 1 + numSectors) % numSectors;
+        const startAng = sIdx * sectorAngle;
+        const endAng = (sIdx + 1) * sectorAngle;
+        const angularBall = (ball.r + wallHalf) / Math.max(24, dist);
+
+        if (maze[rIdx][ccwS].cw && angle - startAng < angularBall) {
+          const targetAng = startAng + angularBall;
+          ball.x = CX + Math.cos(targetAng) * dist;
+          ball.y = CY + Math.sin(targetAng) * dist;
+          const tx = -Math.sin(startAng);
+          const ty = Math.cos(startAng);
+          const dot = ball.vx * tx + ball.vy * ty;
+          if (dot < 0) {
+            ball.vx -= 1.25 * dot * tx;
+            ball.vy -= 1.25 * dot * ty;
+          }
+        }
+
+        if (maze[rIdx][sIdx].cw && endAng - angle < angularBall) {
+          const targetAng = endAng - angularBall;
+          ball.x = CX + Math.cos(targetAng) * dist;
+          ball.y = CY + Math.sin(targetAng) * dist;
+          const tx = -Math.sin(endAng);
+          const ty = Math.cos(endAng);
+          const dot = ball.vx * tx + ball.vy * ty;
+          if (dot > 0) {
+            ball.vx -= 1.25 * dot * tx;
+            ball.vy -= 1.25 * dot * ty;
+          }
+        }
+      }
+
+      function drawArena() {
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, ARENA_RADIUS, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.floor;
+        ctx.fill();
+
+        ctx.strokeStyle = PALETTE.ringGuide;
+        ctx.lineWidth = 2;
+        for (let r = 1; r <= numRings; r++) {
+          ctx.beginPath();
+          ctx.arc(CX, CY, goalRadius + r * ringThickness, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, goalRadius, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.goalFill;
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = PALETTE.goalStroke;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, goalRadius * 0.42, 0, Math.PI * 2);
+        ctx.strokeStyle = PALETTE.goalStroke;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.strokeStyle = PALETTE.wall;
+        ctx.lineWidth = Math.max(4.0, Math.min(7, ringThickness * 0.21));
+        ctx.lineCap = 'round';
+        const sectorAngle = (Math.PI * 2) / numSectors;
+
+        for (let r = 0; r < numRings; r++) {
+          const rInner = goalRadius + r * ringThickness;
+          const rOuter = goalRadius + (r + 1) * ringThickness;
+          for (let s = 0; s < numSectors; s++) {
+            const a0 = s * sectorAngle;
+            const a1 = (s + 1) * sectorAngle;
+            if (maze[r][s].inner) {
+              ctx.beginPath();
+              ctx.arc(CX, CY, rInner, a0, a1);
+              ctx.stroke();
+            }
+            if (maze[r][s].cw) {
+              ctx.beginPath();
+              ctx.moveTo(CX + Math.cos(a1) * rInner, CY + Math.sin(a1) * rInner);
+              ctx.lineTo(CX + Math.cos(a1) * rOuter, CY + Math.sin(a1) * rOuter);
+              ctx.stroke();
+            }
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, ARENA_RADIUS, 0, Math.PI * 2);
+        ctx.strokeStyle = PALETTE.wall;
+        ctx.lineWidth = 4.5;
+        ctx.stroke();
+
+        if (safeRadius < ARENA_RADIUS) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(CX, CY, ARENA_RADIUS, 0, Math.PI * 2);
+          ctx.arc(CX, CY, Math.max(0, safeRadius), 0, Math.PI * 2, true);
+          ctx.fillStyle = PALETTE.hazardTint;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, Math.max(2, safeRadius), 0, Math.PI * 2);
+        ctx.strokeStyle = PALETTE.hazard;
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.ball;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ball.x - ball.r * 0.3, ball.y - ball.r * 0.3, ball.r * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.ballSpec;
+        ctx.fill();
+      }
+
+      function step(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (gameState === 'playing') {
+          const accel = 1480;
+          ball.vx += tiltX * accel * dt;
+          ball.vy += tiltY * accel * dt;
+
+          const damping = Math.pow(0.18, dt);
+          ball.vx *= damping;
+          ball.vy *= damping;
+
+          const steps = 3;
+          for (let i = 0; i < steps; i++) {
+            ball.x += (ball.vx * dt) / steps;
+            ball.y += (ball.vy * dt) / steps;
+            resolveMazeCollisions();
+          }
+
+          elapsedRoundTime += dt;
+          const progress = Math.min(1, elapsedRoundTime / shrinkDuration);
+          safeRadius = ARENA_RADIUS * (1 - progress) + (goalRadius * 0.5) * progress;
+
+          const distFromCenter = Math.hypot(ball.x - CX, ball.y - CY);
+          const clearance = Math.max(0, safeRadius - (distFromCenter + ball.r * 0.5));
+          const ballProximity = Math.max(0, Math.min(1, 1 - clearance / (ARENA_RADIUS * 0.45)));
+          updateTensionAudio(now, progress, ballProximity);
+
+          if (distFromCenter <= goalRadius - ball.r * 0.35) {
+            gameState = 'round_clear';
+            playRoundClearCue();
+            roundClearLabel.textContent = 'ROUND ' + pad2(round) + ' CLEAR';
+            roundClearOverlay.hidden = false;
+            setTimeout(function () {
+              startRound(round + 1);
+            }, 900);
+          } else if (distFromCenter + ball.r * 0.5 >= safeRadius) {
+            gameState = 'gameover';
+            playGameOverCue();
+            gameoverDesc.textContent = 'The shrinking circle closed on your ball in Round ' + pad2(round) + '. Restart from Round 01.';
+            gameoverOverlay.hidden = false;
+          }
+
+          updateHUD();
+        }
+
+        drawArena();
+        requestAnimationFrame(step);
+      }
+
+      // Orientation-aware tilt mapping for foldable & landscape postures
+      let orientationSensorSeen = false;
+      let motionZeroX = null;
+      let motionZeroY = null;
+
+      function applyOrientationAngles(dx, dy) {
+        const ang = getScreenAngle();
+        if (ang === 90) {
+          const tmp = dx;
+          dx = -dy;
+          dy = tmp;
+        } else if (ang === -90 || ang === 270) {
+          const tmp = dx;
+          dx = dy;
+          dy = -tmp;
+        } else if (ang === 180) {
+          dx = -dx;
+          dy = -dy;
+        }
+        tiltX = Math.max(-1, Math.min(1, dx));
+        tiltY = Math.max(-1, Math.min(1, dy));
+      }
+
+      function onDeviceOrientation(event) {
+        if (event.beta === null || event.gamma === null || typeof event.beta !== 'number') return;
+        orientationSensorSeen = true;
+        rawBeta = event.beta;
+        rawGamma = event.gamma;
+
+        if (!sensorsActive) {
+          sensorsActive = true;
+          zeroBeta = rawBeta;
+          zeroGamma = rawGamma;
+          sensorOverlay.hidden = true;
+          if (gameState === 'awaiting_sensor') {
+            gameState = 'playing';
+          }
+        }
+
+        const dx = (rawGamma - zeroGamma) / 22;
+        const dy = (rawBeta - zeroBeta) / 22;
+        applyOrientationAngles(dx, dy);
+      }
+
+      function onDeviceMotion(event) {
+        if (orientationSensorSeen) return;
+        const ag = event.accelerationIncludingGravity;
+        if (!ag || ag.x === null || ag.y === null) return;
+        const gx = -(ag.x || 0) / 9.81;
+        const gy = (ag.y || 0) / 9.81;
+        if (motionZeroX === null) {
+          motionZeroX = gx;
+          motionZeroY = gy;
+        }
+        if (!sensorsActive) {
+          sensorsActive = true;
+          sensorOverlay.hidden = true;
+          if (gameState === 'awaiting_sensor') {
+            gameState = 'playing';
+          }
+        }
+        applyOrientationAngles((gx - motionZeroX) * 2.2, (gy - motionZeroY) * 2.2);
+      }
+
+      function attachSensorListeners() {
+        window.addEventListener('deviceorientation', onDeviceOrientation, true);
+        window.addEventListener('deviceorientationabsolute', onDeviceOrientation, true);
+        window.addEventListener('devicemotion', onDeviceMotion, true);
+      }
+
+      function enableSensors() {
+        if (typeof DeviceOrientationEvent === 'undefined' && typeof DeviceMotionEvent === 'undefined') {
+          sensorOverlayDesc.textContent = 'This browser does not expose phone level sensors. Use Play with Keyboard on desktop.';
+          sensorStatusNote.textContent = 'SENSOR UNAVAILABLE';
+          return;
+        }
+
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission()
+            .then(function (permissionState) {
+              if (permissionState === 'granted') {
+                attachSensorListeners();
+                sensorsActive = true;
+                sensorOverlay.hidden = true;
+                gameState = 'playing';
+              } else {
+                sensorOverlayDesc.textContent = 'Sensor permission was denied. Allow motion access or play with keyboard.';
+                sensorStatusNote.textContent = 'PERMISSION DENIED';
+              }
+            })
+            .catch(function () {
+              sensorOverlayDesc.textContent = 'Unable to activate phone level sensors in this context.';
+              sensorStatusNote.textContent = 'SENSOR ERROR';
+            });
+        } else {
+          attachSensorListeners();
+          sensorStatusNote.textContent = 'LISTENING FOR TILT...';
+          setTimeout(function () {
+            if (!sensorsActive) {
+              sensorOverlayDesc.textContent = 'No tilt signal received—browsers block motion sensors inside preview frames or non-HTTPS pages. Export and open over HTTPS on your phone, or use Keyboard.';
+              sensorStatusNote.textContent = 'NO SENSOR SIGNAL';
+            }
+          }, 1200);
+        }
+      }
+
+      function startKeyboardPlay() {
+        sensorsActive = true;
+        sensorOverlay.hidden = true;
+        if (gameState === 'awaiting_sensor') {
+          gameState = 'playing';
+        }
+      }
+
+      const keysDown = {};
+      function updateKeyboardTilt() {
+        let kx = 0;
+        let ky = 0;
+        if (keysDown['ArrowLeft'] || keysDown['KeyA']) kx -= 1;
+        if (keysDown['ArrowRight'] || keysDown['KeyD']) kx += 1;
+        if (keysDown['ArrowUp'] || keysDown['KeyW']) ky -= 1;
+        if (keysDown['ArrowDown'] || keysDown['KeyS']) ky += 1;
+        if (kx !== 0 && ky !== 0) {
+          const inv = 1 / Math.SQRT2;
+          kx *= inv;
+          ky *= inv;
+        }
+        tiltX = kx * 0.75;
+        tiltY = ky * 0.75;
+      }
+
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'ArrowDown' ||
+            e.code === 'KeyA' || e.code === 'KeyD' || e.code === 'KeyW' || e.code === 'KeyS') {
+          e.preventDefault();
+          if (gameState === 'awaiting_sensor') startKeyboardPlay();
+          keysDown[e.code] = true;
+          updateKeyboardTilt();
+        }
+      });
+
+      window.addEventListener('keyup', function (e) {
+        if (keysDown[e.code]) {
+          delete keysDown[e.code];
+          updateKeyboardTilt();
+        }
+      });
+
+      enableSensorsBtn.addEventListener('click', enableSensors);
+      pcPlayBtn.addEventListener('click', startKeyboardPlay);
+
+      zeroTiltBtn.addEventListener('click', function () {
+        zeroBeta = rawBeta;
+        zeroGamma = rawGamma;
+        motionZeroX = null;
+        motionZeroY = null;
+        tiltX = 0;
+        tiltY = 0;
+        updateHUD();
+      });
+
+      // Web Audio API: Dark Ambient Music + Jaws-Style Accelerating Tension Pulse
+      let soundEnabled = true;
+      try {
+        soundEnabled = localStorage.getItem('inward_sound_enabled') !== 'false';
+      } catch (e) {}
+
+      let audioCtx = null;
+      let masterGain = null;
+      let droneStarted = false;
+      let lastPulseTime = 0;
+      let pulseStep = 0;
+
+      function syncSoundButtonUI() {
+        soundToggleIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggleBtn.setAttribute('aria-label', soundEnabled ? 'Mute Music & Sound' : 'Unmute Music & Sound');
+      }
+
+      function ensureAudioStarted() {
+        if (!soundEnabled) return false;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (!droneStarted) {
+          droneStarted = true;
+          const droneFilter = audioCtx.createBiquadFilter();
+          droneFilter.type = 'lowpass';
+          droneFilter.frequency.setValueAtTime(240, audioCtx.currentTime);
+
+          const droneGain = audioCtx.createGain();
+          droneGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+          const osc1 = audioCtx.createOscillator();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(73.42, audioCtx.currentTime);
+
+          const osc2 = audioCtx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(110.0, audioCtx.currentTime);
+
+          const lfo = audioCtx.createOscillator();
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(0.14, audioCtx.currentTime);
+          const lfoGain = audioCtx.createGain();
+          lfoGain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          lfo.connect(lfoGain);
+          lfoGain.connect(droneGain.gain);
+
+          osc1.connect(droneFilter);
+          osc2.connect(droneFilter);
+          droneFilter.connect(droneGain);
+          droneGain.connect(masterGain);
+
+          osc1.start();
+          osc2.start();
+          lfo.start();
+        }
+        return true;
+      }
+
+      function playJawsPulse(danger) {
+        if (!ensureAudioStarted()) return;
+        const t = audioCtx.currentTime;
+        const freq = pulseStep % 2 === 0 ? 41.20 : 43.65;
+        pulseStep++;
+
+        const osc = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq * 2, t);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq, t);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140 + danger * 180, t);
+        filter.frequency.exponentialRampToValueAtTime(70, t + 0.24);
+
+        const peak = 0.14 + danger * 0.22;
+        env.gain.setValueAtTime(0.001, t);
+        env.gain.linearRampToValueAtTime(peak, t + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain);
+
+        osc.start(t);
+        sub.start(t);
+        osc.stop(t + 0.28);
+        sub.stop(t + 0.28);
+      }
+
+      function updateTensionAudio(nowMs, progress, ballProximity) {
+        if (!soundEnabled || !audioCtx) return;
+        const danger = Math.max(progress, ballProximity);
+        const intervalMs = 1350 - danger * 1070;
+        if (nowMs - lastPulseTime >= intervalMs) {
+          lastPulseTime = nowMs;
+          playJawsPulse(danger);
+        }
+      }
+
+      function playRoundClearCue() {
+        if (!ensureAudioStarted()) return;
+        const notes = [261.63, 329.63, 392.00];
+        notes.forEach(function (f, idx) {
+          const t = audioCtx.currentTime + idx * 0.08;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.14, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      }
+
+      function playGameOverCue() {
+        if (!ensureAudioStarted()) return;
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(92, t);
+        osc.frequency.exponentialRampToValueAtTime(34, t + 0.55);
+        const f = audioCtx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(220, t);
+        g.gain.setValueAtTime(0.28, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        osc.connect(f);
+        f.connect(g);
+        g.connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.62);
+      }
+
+      soundToggleBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        try {
+          localStorage.setItem('inward_sound_enabled', String(soundEnabled));
+        } catch (e) {}
+        syncSoundButtonUI();
+        if (soundEnabled) {
+          ensureAudioStarted();
+          if (masterGain && audioCtx) {
+            masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.04);
+          }
+        } else if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+        }
+      });
+
+      enableSensorsBtn.addEventListener('click', ensureAudioStarted);
+      pcPlayBtn.addEventListener('click', ensureAudioStarted);
+      window.addEventListener('keydown', function () {
+        if (soundEnabled) ensureAudioStarted();
+      }, { once: false });
+
+      headerRestartBtn.addEventListener('click', restartFullGame);
+      gameoverRestartBtn.addEventListener('click', restartFullGame);
+
+      window.addEventListener('resize', updatePostureAndOrientation);
+      if (window.screen && window.screen.orientation) {
+        window.screen.orientation.addEventListener('change', updatePostureAndOrientation);
+      }
+
+      function syncPaceUI() {
+        if (safePaceTag) safePaceTag.textContent = PACE_SHORT[shrinkPace] || 'ADP';
+        if (overlayPaceNote) {
+          const previewSec = computeShrinkDuration(round, lastMinTraversalSec);
+          overlayPaceNote.textContent = previewSec.toFixed(1) + 's MAX';
+        }
+        paceButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-pace-btn') === shrinkPace;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.className = 'pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change ' +
+            (isActive
+              ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+              : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface');
+        });
+      }
+
+      paceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          shrinkPace = btn.getAttribute('data-pace-btn') || 'adept';
+          try {
+            localStorage.setItem('inward_shrink_pace', shrinkPace);
+          } catch (e) {}
+          if (elapsedRoundTime === 0) {
+            shrinkDuration = computeShrinkDuration(round, lastMinTraversalSec);
+            updateHUD();
+          }
+          syncPaceUI();
+        });
+      });
+
+      syncSoundButtonUI();
+      updatePostureAndOrientation();
+      startRound(1);
+      syncPaceUI();
+      requestAnimationFrame(step);
+    })();
+  </script>
+
+
+</body></html>

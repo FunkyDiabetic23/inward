@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0C0F0D">
+  <title>Inward — Front Screen</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/jpeg" href="../../images/inward_app_icon.jpg">
+  <link rel="apple-touch-icon" href="../../images/inward_app_icon.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hazard': '#D9480F',
+        'light-primary': '#0F5238',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D6A4F',
+        'light-on-primary-container': '#A8E7C5',
+        'light-secondary': '#4C6357',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE9D8',
+        'light-on-secondary-container': '#526A5C',
+        'light-tertiary': '#852600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AE3400',
+        'light-on-tertiary-container': '#FFCFC1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#191C1A',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#F8FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEA',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#191C1A',
+        'light-surface-variant': '#DBE5DD',
+        'light-on-surface-variant': '#404943',
+        'light-outline': '#707973',
+        'light-outline-variant': '#BFC9C1',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#95D4B3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D4B3',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#2D6A4F',
+        'dark-on-primary-container': '#A8E7C5',
+        'dark-secondary': '#B3CCBD',
+        'dark-on-secondary': '#1F352A',
+        'dark-secondary-container': '#354C3F',
+        'dark-on-secondary-container': '#A2BBAC',
+        'dark-tertiary': '#FFB59E',
+        'dark-on-tertiary': '#5D1800',
+        'dark-tertiary-container': '#AE3400',
+        'dark-on-tertiary-container': '#FFCFC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404943',
+        'dark-on-surface-variant': '#BFC9C1',
+        'dark-outline': '#8A938C',
+        'dark-outline-variant': '#404943',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#2C694E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Ominous Telemetry Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">adjust</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">SECTOR 00</span>
+      </div>
+
+      <!-- COMPONENT: badge-warning -->
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-mono text-mono-sm tabular-nums">
+        <span data-design-text-token="mono-sm">PERIMETER CLOSING</span>
+      </span>
+    </header>
+
+    <!-- Centerpiece: Ominous Concentric Shrinking Ring & Inward Survival Vector -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl text-center">
+      <div class="relative w-full aspect-square max-w-[300px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center overflow-hidden">
+        <canvas id="inward-hero-canvas" width="600" height="600" class="w-full h-full block rounded-full"></canvas>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-sm px-gutter-sm">
+        <span class="font-mono text-mono-sm uppercase text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="mono-sm">THE ONLY WAY OUT IS INWARD</span>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tracking-tight">INWARD</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">The outer ring is collapsing. Tilt your device to thread the labyrinth—reach the center goal before the circle catches you.</p>
+      </div>
+    </main>
+
+    <!-- Bottom Entry Actions -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <!-- Shrink Pace Selector -->
+      <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shrink Speed</span>
+          <span id="title-pace-note" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">STANDARD · 36s MAX</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Circle Shrink Speed">
+          <button type="button" data-pace-btn="slow" class="pace-btn py-gutter-xs px-gutter-sm rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">Slow</button>
+          <button type="button" data-pace-btn="standard" class="pace-btn py-gutter-xs px-gutter-sm rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">Standard</button>
+          <button type="button" data-pace-btn="fast" class="pace-btn py-gutter-xs px-gutter-sm rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">Fast</button>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../live-maze-gameplay/LiveMazeGameplay.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+        <span data-design-text-token="label-lg">Enter the Labyrinth</span>
+      </a>
+
+      <!-- COMPONENT: button-secondary -->
+      <a href="../live-maze-gameplay-foldable/LiveMazeGameplayFoldable.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary active:scale-[0.98]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices_fold</span>
+        <span data-design-text-token="label-lg">Foldable Unfolded Mode</span>
+      </a>
+
+      <div class="flex items-center justify-center pt-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">TILT SENSORS · KEYBOARD READY</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('inward-hero-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const CX = W / 2;
+      const CY = H / 2;
+      const MAX_R = W * 0.45;
+
+      let phase = 0;
+
+      function draw() {
+        phase = (phase + 0.005) % 1;
+        ctx.clearRect(0, 0, W, H);
+
+        // Deep dark void background
+        ctx.fillStyle = '#0C0F0D';
+        ctx.fillRect(0, 0, W, H);
+
+        // Shrinking outer danger zone
+        const shrinkR = MAX_R * (0.94 - phase * 0.36);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(CX, CY, MAX_R, 0, Math.PI * 2);
+        ctx.arc(CX, CY, shrinkR, 0, Math.PI * 2, true);
+        ctx.fillStyle = 'rgba(217, 72, 15, 0.16)';
+        ctx.fill();
+        ctx.restore();
+
+        // Concentric labyrinth wall arcs
+        const rings = 5;
+        for (let r = 1; r <= rings; r++) {
+          const rad = 54 + (r / rings) * (MAX_R - 64);
+          ctx.beginPath();
+          ctx.strokeStyle = rad > shrinkR ? 'rgba(217, 72, 15, 0.35)' : '#404943';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          const gapOffset = r * 1.1;
+          ctx.arc(CX, CY, rad, gapOffset + 0.35, gapOffset + Math.PI * 2 - 0.35);
+          ctx.stroke();
+        }
+
+        // Inward directional chevrons (4 cardinal vectors pointing inward)
+        for (let i = 0; i < 4; i++) {
+          const ang = (i * Math.PI) / 2;
+          const dist = shrinkR - 22;
+          if (dist > 78) {
+            ctx.save();
+            ctx.translate(CX + Math.cos(ang) * dist, CY + Math.sin(ang) * dist);
+            ctx.rotate(ang + Math.PI);
+            ctx.beginPath();
+            ctx.moveTo(-7, -8);
+            ctx.lineTo(5, 0);
+            ctx.lineTo(-7, 8);
+            ctx.strokeStyle = '#95D4B3';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Closing vermilion circle of death
+        ctx.beginPath();
+        ctx.arc(CX, CY, shrinkR, 0, Math.PI * 2);
+        ctx.strokeStyle = '#D9480F';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+
+        // Central sanctuary goal
+        ctx.beginPath();
+        ctx.arc(CX, CY, 44, 0, Math.PI * 2);
+        ctx.fillStyle = '#003824';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#95D4B3';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, 16, 0, Math.PI * 2);
+        ctx.fillStyle = '#95D4B3';
+        ctx.fill();
+
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+
+      // Shrink Pace Selector (5 levels: Beginner -> Expert)
+      const PACE_LABELS = {
+        beginner: 'BEGINNER · 58s MAX',
+        novice: 'NOVICE · 45s MAX',
+        adept: 'ADEPT · 36s MAX',
+        veteran: 'VETERAN · 28s MAX',
+        expert: 'EXPERT · 21s MAX'
+      };
+      const paceButtons = document.querySelectorAll('[data-pace-btn]');
+      const titlePaceNote = document.getElementById('title-pace-note');
+      let currentPace = 'adept';
+      try {
+        const savedPace = localStorage.getItem('inward_shrink_pace');
+        if (savedPace && PACE_LABELS[savedPace]) currentPace = savedPace;
+      } catch (e) {}
+
+      function syncTitlePaceUI() {
+        if (titlePaceNote) titlePaceNote.textContent = PACE_LABELS[currentPace] || PACE_LABELS.adept;
+        paceButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-pace-btn') === currentPace;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.className = 'pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change ' +
+            (isActive
+              ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+              : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface');
+        });
+      }
+
+      paceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentPace = btn.getAttribute('data-pace-btn') || 'adept';
+          try {
+            localStorage.setItem('inward_shrink_pace', currentPace);
+          } catch (e) {}
+          syncTitlePaceUI();
+        });
+      });
+      syncTitlePaceUI();
+    })();
+  </script>
+
+
+</body></html>
