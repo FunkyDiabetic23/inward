@@ -749,4 +749,474 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.strokeStyle = PALETTE.wall;
         ctx.lineWidth = Math.max(3.5, Math.min(6, ringThickness * 0.21));
         ctx.lineCap = 'round';
-        const sectorAngle =
+        const sectorAngle = (Math.PI * 2) / numSectors;
+
+        for (let r = 0; r < numRings; r++) {
+          const rInner = goalRadius + r * ringThickness;
+          const rOuter = goalRadius + (r + 1) * ringThickness;
+
+          for (let s = 0; s < numSectors; s++) {
+            const a0 = s * sectorAngle;
+            const a1 = (s + 1) * sectorAngle;
+
+            if (maze[r][s].inner) {
+              ctx.beginPath();
+              ctx.arc(CX, CY, rInner, a0, a1);
+              ctx.stroke();
+            }
+            if (maze[r][s].cw) {
+              ctx.beginPath();
+              ctx.moveTo(CX + Math.cos(a1) * rInner, CY + Math.sin(a1) * rInner);
+              ctx.lineTo(CX + Math.cos(a1) * rOuter, CY + Math.sin(a1) * rOuter);
+              ctx.stroke();
+            }
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, ARENA_RADIUS, 0, Math.PI * 2);
+        ctx.strokeStyle = PALETTE.wall;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        if (safeRadius < ARENA_RADIUS) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(CX, CY, ARENA_RADIUS, 0, Math.PI * 2);
+          ctx.arc(CX, CY, Math.max(0, safeRadius), 0, Math.PI * 2, true);
+          ctx.fillStyle = PALETTE.hazardTint;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, Math.max(2, safeRadius), 0, Math.PI * 2);
+        ctx.strokeStyle = PALETTE.hazard;
+        ctx.lineWidth = 5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.ball;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ball.x - ball.r * 0.3, ball.y - ball.r * 0.3, ball.r * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.ballSpec;
+        ctx.fill();
+      }
+
+      function step(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (gameState === 'playing') {
+          const accel = 950;
+          ball.vx += tiltX * accel * dt;
+          ball.vy += tiltY * accel * dt;
+
+          const damping = Math.pow(0.18, dt);
+          ball.vx *= damping;
+          ball.vy *= damping;
+
+          const steps = 3;
+          for (let i = 0; i < steps; i++) {
+            ball.x += (ball.vx * dt) / steps;
+            ball.y += (ball.vy * dt) / steps;
+            resolveMazeCollisions();
+          }
+
+          elapsedRoundTime += dt;
+          const progress = Math.min(1, elapsedRoundTime / shrinkDuration);
+          safeRadius = ARENA_RADIUS * (1 - progress) + (goalRadius * 0.5) * progress;
+
+          const distFromCenter = Math.hypot(ball.x - CX, ball.y - CY);
+          const clearance = Math.max(0, safeRadius - (distFromCenter + ball.r * 0.5));
+          const ballProximity = Math.max(0, Math.min(1, 1 - clearance / (ARENA_RADIUS * 0.45)));
+          updateTensionAudio(now, progress, ballProximity);
+
+          if (distFromCenter <= goalRadius - ball.r * 0.35) {
+            gameState = 'round_clear';
+            playRoundClearCue();
+            roundClearLabel.textContent = 'ROUND ' + pad2(round) + ' CLEAR';
+            roundClearOverlay.hidden = false;
+            setTimeout(function () {
+              startRound(round + 1);
+            }, 900);
+          } else if (distFromCenter + ball.r * 0.5 >= safeRadius) {
+            gameState = 'gameover';
+            playGameOverCue();
+            gameoverDesc.textContent = 'The shrinking circle closed on your ball in Round ' + pad2(round) + '. Restart from Round 01.';
+            gameoverOverlay.hidden = false;
+          }
+
+          updateHUD();
+        }
+
+        drawArena();
+        requestAnimationFrame(step);
+      }
+
+      let orientationSensorSeen = false;
+      let motionZeroX = null;
+      let motionZeroY = null;
+
+      function onDeviceOrientation(event) {
+        if (event.beta === null || event.gamma === null || typeof event.beta !== 'number') return;
+        orientationSensorSeen = true;
+        rawBeta = event.beta;
+        rawGamma = event.gamma;
+
+        if (!sensorsActive) {
+          sensorsActive = true;
+          zeroBeta = rawBeta;
+          zeroGamma = rawGamma;
+          sensorOverlay.hidden = true;
+          if (gameState === 'awaiting_sensor') {
+            gameState = 'playing';
+          }
+        }
+
+        const dx = (rawGamma - zeroGamma) / 22;
+        const dy = (rawBeta - zeroBeta) / 22;
+        tiltX = Math.max(-1, Math.min(1, dx));
+        tiltY = Math.max(-1, Math.min(1, dy));
+      }
+
+      function onDeviceMotion(event) {
+        if (orientationSensorSeen) return;
+        const ag = event.accelerationIncludingGravity;
+        if (!ag || ag.x === null || ag.y === null) return;
+        const gx = -(ag.x || 0) / 9.81;
+        const gy = (ag.y || 0) / 9.81;
+        if (motionZeroX === null) {
+          motionZeroX = gx;
+          motionZeroY = gy;
+        }
+        if (!sensorsActive) {
+          sensorsActive = true;
+          sensorOverlay.hidden = true;
+          if (gameState === 'awaiting_sensor') {
+            gameState = 'playing';
+          }
+        }
+        tiltX = Math.max(-1, Math.min(1, (gx - motionZeroX) * 2.2));
+        tiltY = Math.max(-1, Math.min(1, (gy - motionZeroY) * 2.2));
+      }
+
+      function attachSensorListeners() {
+        window.addEventListener('deviceorientation', onDeviceOrientation, true);
+        window.addEventListener('deviceorientationabsolute', onDeviceOrientation, true);
+        window.addEventListener('devicemotion', onDeviceMotion, true);
+      }
+
+      function enableSensors() {
+        if (typeof DeviceOrientationEvent === 'undefined' && typeof DeviceMotionEvent === 'undefined') {
+          sensorOverlayDesc.textContent = 'This browser does not expose phone level sensors. Open on a mobile device to play.';
+          sensorStatusNote.textContent = 'SENSOR UNAVAILABLE';
+          return;
+        }
+
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission()
+            .then(function (permissionState) {
+              if (permissionState === 'granted') {
+                attachSensorListeners();
+                sensorsActive = true;
+                sensorOverlay.hidden = true;
+                gameState = 'playing';
+              } else {
+                sensorOverlayDesc.textContent = 'Sensor permission was denied. Allow motion & orientation access in your phone settings.';
+                sensorStatusNote.textContent = 'PERMISSION DENIED';
+              }
+            })
+            .catch(function () {
+              sensorOverlayDesc.textContent = 'Unable to activate phone level sensors in this context.';
+              sensorStatusNote.textContent = 'SENSOR ERROR';
+            });
+        } else {
+          attachSensorListeners();
+          sensorStatusNote.textContent = 'LISTENING FOR TILT...';
+          setTimeout(function () {
+            if (!sensorsActive) {
+              sensorOverlayDesc.textContent = 'No tilt signal received—browsers block motion sensors inside preview frames or non-HTTPS pages. Export and open over HTTPS on your phone, or use Keyboard.';
+              sensorStatusNote.textContent = 'NO SENSOR SIGNAL';
+            }
+          }, 1200);
+        }
+      }
+
+      enableSensorsBtn.addEventListener('click', enableSensors);
+
+      function startKeyboardPlay() {
+        sensorsActive = true;
+        sensorOverlay.hidden = true;
+        if (gameState === 'awaiting_sensor') {
+          gameState = 'playing';
+        }
+      }
+
+      pcPlayBtn.addEventListener('click', startKeyboardPlay);
+
+      const keysDown = {};
+      function updateKeyboardTilt() {
+        let kx = 0;
+        let ky = 0;
+        if (keysDown['ArrowLeft'] || keysDown['KeyA']) kx -= 1;
+        if (keysDown['ArrowRight'] || keysDown['KeyD']) kx += 1;
+        if (keysDown['ArrowUp'] || keysDown['KeyW']) ky -= 1;
+        if (keysDown['ArrowDown'] || keysDown['KeyS']) ky += 1;
+        if (kx !== 0 && ky !== 0) {
+          const inv = 1 / Math.SQRT2;
+          kx *= inv;
+          ky *= inv;
+        }
+        tiltX = kx * 0.75;
+        tiltY = ky * 0.75;
+      }
+
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'ArrowDown' ||
+            e.code === 'KeyA' || e.code === 'KeyD' || e.code === 'KeyW' || e.code === 'KeyS') {
+          e.preventDefault();
+          if (gameState === 'awaiting_sensor') {
+            startKeyboardPlay();
+          }
+          keysDown[e.code] = true;
+          updateKeyboardTilt();
+        }
+      });
+
+      window.addEventListener('keyup', function (e) {
+        if (keysDown[e.code]) {
+          delete keysDown[e.code];
+          updateKeyboardTilt();
+        }
+      });
+
+      zeroTiltBtn.addEventListener('click', function () {
+        zeroBeta = rawBeta;
+        zeroGamma = rawGamma;
+        motionZeroX = null;
+        motionZeroY = null;
+        tiltX = 0;
+        tiltY = 0;
+        updateHUD();
+      });
+
+      let soundEnabled = true;
+      try {
+        soundEnabled = localStorage.getItem('inward_sound_enabled') !== 'false';
+      } catch (e) {}
+
+      let audioCtx = null;
+      let masterGain = null;
+      let droneStarted = false;
+      let lastPulseTime = 0;
+      let pulseStep = 0;
+
+      function syncSoundButtonUI() {
+        soundToggleIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggleBtn.setAttribute('aria-label', soundEnabled ? 'Mute Music & Sound' : 'Unmute Music & Sound');
+      }
+
+      function ensureAudioStarted() {
+        if (!soundEnabled) return false;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (!droneStarted) {
+          droneStarted = true;
+          const droneFilter = audioCtx.createBiquadFilter();
+          droneFilter.type = 'lowpass';
+          droneFilter.frequency.setValueAtTime(240, audioCtx.currentTime);
+
+          const droneGain = audioCtx.createGain();
+          droneGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+          const osc1 = audioCtx.createOscillator();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(73.42, audioCtx.currentTime);
+
+          const osc2 = audioCtx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(110.0, audioCtx.currentTime);
+
+          const lfo = audioCtx.createOscillator();
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(0.14, audioCtx.currentTime);
+          const lfoGain = audioCtx.createGain();
+          lfoGain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          lfo.connect(lfoGain);
+          lfoGain.connect(droneGain.gain);
+
+          osc1.connect(droneFilter);
+          osc2.connect(droneFilter);
+          droneFilter.connect(droneGain);
+          droneGain.connect(masterGain);
+
+          osc1.start();
+          osc2.start();
+          lfo.start();
+        }
+        return true;
+      }
+
+      function playJawsPulse(danger) {
+        if (!ensureAudioStarted()) return;
+        const t = audioCtx.currentTime;
+        const freq = pulseStep % 2 === 0 ? 41.20 : 43.65;
+        pulseStep++;
+
+        const osc = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq * 2, t);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq, t);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140 + danger * 180, t);
+        filter.frequency.exponentialRampToValueAtTime(70, t + 0.24);
+
+        const peak = 0.14 + danger * 0.22;
+        env.gain.setValueAtTime(0.001, t);
+        env.gain.linearRampToValueAtTime(peak, t + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain);
+
+        osc.start(t);
+        sub.start(t);
+        osc.stop(t + 0.28);
+        sub.stop(t + 0.28);
+      }
+
+      function updateTensionAudio(nowMs, progress, ballProximity) {
+        if (!soundEnabled || !audioCtx) return;
+        const danger = Math.max(progress, ballProximity);
+        const intervalMs = 1350 - danger * 1070;
+        if (nowMs - lastPulseTime >= intervalMs) {
+          lastPulseTime = nowMs;
+          playJawsPulse(danger);
+        }
+      }
+
+      function playRoundClearCue() {
+        if (!ensureAudioStarted()) return;
+        const notes = [261.63, 329.63, 392.00];
+        notes.forEach(function (f, idx) {
+          const t = audioCtx.currentTime + idx * 0.08;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.14, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      }
+
+      function playGameOverCue() {
+        if (!ensureAudioStarted()) return;
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(92, t);
+        osc.frequency.exponentialRampToValueAtTime(34, t + 0.55);
+        const f = audioCtx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(220, t);
+        g.gain.setValueAtTime(0.28, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        osc.connect(f);
+        f.connect(g);
+        g.connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.62);
+      }
+
+      soundToggleBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        try {
+          localStorage.setItem('inward_sound_enabled', String(soundEnabled));
+        } catch (e) {}
+        syncSoundButtonUI();
+        if (soundEnabled) {
+          ensureAudioStarted();
+          if (masterGain && audioCtx) {
+            masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.04);
+          }
+        } else if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+        }
+      });
+
+      enableSensorsBtn.addEventListener('click', ensureAudioStarted);
+      pcPlayBtn.addEventListener('click', ensureAudioStarted);
+      window.addEventListener('keydown', function () {
+        if (soundEnabled) ensureAudioStarted();
+      }, { once: false });
+
+      headerRestartBtn.addEventListener('click', restartFullGame);
+      gameoverRestartBtn.addEventListener('click', restartFullGame);
+
+      function syncPaceUI() {
+        if (safePaceTag) safePaceTag.textContent = PACE_SHORT[shrinkPace] || 'ADP';
+        if (overlayPaceNote) {
+          const previewSec = computeShrinkDuration(round, lastMinTraversalSec);
+          overlayPaceNote.textContent = previewSec.toFixed(1) + 's MAX';
+        }
+        paceButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-pace-btn') === shrinkPace;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.className = 'pace-btn flex-1 min-w-[60px] py-gutter-xs px-gutter-xs rounded font-label text-label-sm text-center transition-colors duration-state-change ease-state-change ' +
+            (isActive
+              ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+              : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface');
+        });
+      }
+
+      paceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          shrinkPace = btn.getAttribute('data-pace-btn') || 'adept';
+          try {
+            localStorage.setItem('inward_shrink_pace', shrinkPace);
+          } catch (e) {}
+          if (elapsedRoundTime === 0) {
+            shrinkDuration = computeShrinkDuration(round, lastMinTraversalSec);
+            updateHUD();
+          }
+          syncPaceUI();
+        });
+      });
+
+      syncSoundButtonUI();
+      startRound(1);
+      syncPaceUI();
+      requestAnimationFrame(step);
+    })();
+  </script>
+
+
+</body></html>
